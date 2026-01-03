@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col mt-4 border p-5">
+                <h2 class="text-center mb-4">Form Validation</h2>
+
+                <form class="row g-3" id="guestForm">
+
+                    <div class="col-md-12">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="fullName" name="fullName">
+                        <small class="text-danger" id="nameError"></small>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email">
+                        <small class="text-danger" id="emailError"></small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" class="form-control" id="phone" name="phone">
+                        <small class="text-danger" id="phoneError"></small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Aadhar Card Number</label>
+                        <input type="text" class="form-control" id="aadhar" name="aadhar">
+                        <small class="text-danger" id="aadharError"></small>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Check-in Date</label>
+                        <input type="date" class="form-control" id="checkIn">
+                        <small class="text-danger" id="checkInError"></small>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Check-out Date</label>
+                        <input type="date" class="form-control" id="checkOut">
+                        <small class="text-danger" id="checkOutError"></small>
+                    </div>
+
+                    <div class="col-md-12 form-floating">
+                        <textarea class="form-control" id="purpose"></textarea>
+                        <label>Purpose of Visit</label>
+                        <small class="text-danger" id="purposeError"></small>
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-primary me-2">Submit</button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+    const form = document.getElementById("guestForm")
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        validateForm()
+
+    })
+
+    function clearErrors() {
+        document.getElementById("nameError").innerText = "";
+        document.getElementById("emailError").innerText = "";
+        document.getElementById("phoneError").innerText = "";
+        document.getElementById("aadharError").innerText = "";
+        document.getElementById("checkInError").innerText = "";
+        document.getElementById("checkOutError").innerText = "";
+        document.getElementById("purposeError").innerText = "";
+    }
+
+    function validateForm() {
+        clearErrors();
+
+        let isValid = true;
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const aadhar = document.getElementById("aadhar").value.trim();
+        const checkIn = document.getElementById("checkIn").value;
+        const checkOut = document.getElementById("checkOut").value;
+        const purpose = document.getElementById("purpose").value.trim();
+
+        if (fullName === "") {
+            document.getElementById("nameError").innerText = "Full name is required";
+            isValid = false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            document.getElementById("emailError").innerText = "Enter valid email";
+            isValid = false;
+        }
+
+        if (!/^\d{10}$/.test(phone)) {
+            document.getElementById("phoneError").innerText = "Phone must be 10 digits";
+            isValid = false;
+        }
+
+        if (!/^\d{12}$/.test(aadhar)) {
+            document.getElementById("aadharError").innerText = "Aadhar must be 12 digits";
+            isValid = false;
+        }
+
+        if (checkIn === "") {
+            document.getElementById("checkInError").innerText = "Select check-in date";
+            isValid = false;
+        }
+
+        if (checkOut === "") {
+            document.getElementById("checkOutError").innerText = "Select check-out date";
+            isValid = false;
+        }
+
+        if (purpose === "") {
+            document.getElementById("purposeError").innerText = "Purpose is required";
+            isValid = false;
+        }
+
+        if (isValid) {
+            const guestData = {
+                fullName: fullName,
+                email: email,
+                phone: phone,
+                aadhar: aadhar,
+                checkIn: checkIn,
+                checkOut: checkOut,
+                purpose: purpose
+            };
+
+            let guestList = JSON.parse(localStorage.getItem("guests"));
+
+            if (guestList === null) {
+                guestList = [];
+            }
+
+            guestList.push(guestData);
+
+            localStorage.setItem("guests", JSON.stringify(guestList));
+
+            alert("Guest data saved successfully ");
+            form.reset();
+
+        }
+    }
+</script>
+
+</html>

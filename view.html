@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>View Guest Data</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Guest Submissions</h2>
+
+        <div id="noData" class="text-center text-danger fw-bold"></div>
+
+        <table class="table table-bordered table-striped" id="guestTable">
+            <thead class="table-dark">
+                <tr>
+                    <th>Full Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Aadhar</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const getData = JSON.parse(localStorage.getItem("guests"));
+
+        if (getData === null || getData.length === 0) {
+            document.getElementById("noData").innerText = "No data available";
+            document.getElementById("guestTable").style.display = "none";
+        }
+        else {
+            const tableBody = document.getElementById("tableBody");
+
+            getData.forEach((guest) => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+      <td>${guest.fullName}</td>
+      <td>${guest.phone}</td>
+      <td>${guest.email}</td>
+      <td>${guest.aadhar}</td>
+      <td>${guest.checkIn}</td>
+      <td>${guest.checkOut}</td>
+      <td>${guest.purpose}</td>
+    `;
+
+                tableBody.appendChild(row);
+            });
+        }
+
+    </script>
+</body>
+
+</html>
